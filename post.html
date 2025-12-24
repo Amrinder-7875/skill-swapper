@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post - Skill Swap</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      padding-top: 90px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .box {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group label .required {
+      color: #ef4444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s;
+      background: #f9fafb;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .type-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .type-option {
+      position: relative;
+    }
+
+    .type-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .type-option label {
+      display: block;
+      padding: 0.875rem 0.5rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #6b7280;
+      background: #f9fafb;
+    }
+
+    .type-option input[type="radio"]:checked + label {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+
+    .type-option label:hover {
+      border-color: #d1d5db;
+      transform: translateY(-2px);
+    }
+
+    .type-option input[type="radio"]:checked + label:hover {
+      border-color: #8b5cf6;
+    }
+
+    .type-icon {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .cancel-btn {
+      margin-top: 0.75rem;
+      background: transparent;
+      color: #6b7280;
+      box-shadow: none;
+      border: 2px solid #e5e7eb;
+    }
+
+    .cancel-btn:hover {
+      background: #f9fafb;
+      border-color: #d1d5db;
+      box-shadow: none;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.875rem;
+      color: #9ca3af;
+      margin-top: 0.25rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .box {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @media (max-width: 640px) {
+      .box {
+        padding: 1.5rem;
+      }
+
+      .type-options {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+      }
+    }
+    /* Navbar styles (no Tailwind dependency) */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .logout-btn {
+      background: linear-gradient(135deg, #ef4444, #ec4899);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <div class="logo-icon">S</div>
+      <span class="logo-text">SkillSwap</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="requests.html">Requests</a>
+      <a href="chat.html">Chat</a>
+      <a href="profile.html">Profile</a>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+</nav>
+  <div class="container">
+    <div class="header">
+      <h1>✨ Create a Post</h1>
+      <p>Share your skills or find someone to learn from</p>
+    </div>
+
+    <div class="box">
+      <form id="postForm">
+        <div class="form-group">
+          <label for="title">Project Title <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="title" 
+            placeholder="e.g., Learn Guitar Basics" 
+            required
+            maxlength="100"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="skill">Skill <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="skill" 
+            placeholder="e.g., Guitar, Programming, Spanish" 
+            required
+            maxlength="50"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Post Type <span class="required">*</span></label>
+          <div class="type-options">
+            <div class="type-option">
+              <input type="radio" id="have" name="type" value="have" checked>
+              <label for="have">
+                <span class="type-icon">🎓</span>
+                I can teach
+              </label>
+            </div>
+            <div class="type-option">
+              <input type="radio" id="learn" name="type" value="learn">
+              <label for="learn">
+                <span class="type-icon">📚</span>
+                I want to learn
+              </label>
+            </div>
+            <div class="type-option">
+              <input type="radio" id="need" name="type" value="need">
+              <label for="need">
+                <span class="type-icon">🤝</span>
+                Need help
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea 
+            id="description" 
+            placeholder="Describe what you're offering or looking for in detail..."
+            required
+            maxlength="500"
+          ></textarea>
+          <div class="char-count">
+            <span id="charCount">0</span> / 500
+          </div>
+        </div>
+
+        <button type="submit">
+          🚀 Create Post
+        </button>
+        
+        <button type="button" class="cancel-btn" onclick="window.location.href='explore.html'">
+          Cancel
+        </button>
+      </form>
+    </div>
+  </div>
+
+ <script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/post.js"></script>
+</body>
+</html>

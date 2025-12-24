@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Requests | Skill Swap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/requests.css">
+  <style>
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .tab-btn {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(to right, #3b82f6, #8b5cf6);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .tab-btn.active::after {
+      width: 100%;
+    }
+
+    .tab-btn.active {
+      color: #3b82f6;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 min-h-screen">
+
+  <!-- Modern Navbar with Gradient -->
+  <nav class="glass-effect sticky top-0 z-50 px-6 py-4 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+          <span class="text-white font-bold text-xl">S</span>
+        </div>
+        <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          SkillSwap
+        </span>
+      </div>
+
+      <div class="flex gap-8 items-center">
+        <a href="explore.html" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+         Explore
+        </a>
+        <a href="requests.html" class="text-blue-600 font-semibold">
+          Requests
+        </a>
+        <a href="chat.html" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+          Chat
+        </a>
+        <a href="profile.html" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+          Profile
+        </a>
+
+        <button
+          onclick="logout()"
+          class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300 font-medium"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto p-6 py-12">
+    
+    <!-- Header Section -->
+    <div class="text-center mb-10 animate-slide-in">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">Your Connections</h1>
+      <p class="text-gray-600">Manage your skill swap requests and connections</p>
+    </div>
+
+    <!-- Modern Tab Navigation -->
+    <div class="glass-effect rounded-2xl p-2 mb-8 shadow-lg animate-slide-in">
+      <div class="flex gap-2">
+        <button id="btn-received" class="tab-btn active flex-1 py-3 px-6 rounded-xl font-semibold transition-all" data-tab="received">
+          📥 Received
+        </button>
+        <button id="btn-sent" class="tab-btn flex-1 py-3 px-6 rounded-xl font-semibold text-gray-600 hover:text-gray-800 transition-all" data-tab="sent">
+          📤 Sent
+        </button>
+        <button id="btn-connections" class="tab-btn flex-1 py-3 px-6 rounded-xl font-semibold text-gray-600 hover:text-gray-800 transition-all" data-tab="connections">
+          🤝 Connections
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Content with Modern Cards -->
+    <div id="received" class="tab-content animate-slide-in">
+      <div id="received-list" class="space-y-4"></div>
+      <div id="received-empty" class="glass-effect rounded-2xl p-12 text-center hidden">
+        <div class="text-6xl mb-4">📭</div>
+        <p class="text-gray-600 text-lg font-medium">No received requests yet</p>
+        <p class="text-gray-500 text-sm mt-2">When someone sends you a request, it will appear here</p>
+      </div>
+    </div>
+
+    <div id="sent" class="tab-content hidden">
+      <div id="sent-list" class="space-y-4"></div>
+      <div id="sent-empty" class="glass-effect rounded-2xl p-12 text-center hidden">
+        <div class="text-6xl mb-4">📬</div>
+        <p class="text-gray-600 text-lg font-medium">No sent requests yet</p>
+        <p class="text-gray-500 text-sm mt-2">Start connecting with others to grow your skills</p>
+      </div>
+    </div>
+
+    <div id="connections" class="tab-content hidden">
+      <div id="connections-list" class="space-y-4"></div>
+      <div id="connections-empty" class="glass-effect rounded-2xl p-12 text-center hidden">
+        <div class="text-6xl mb-4">🌟</div>
+        <p class="text-gray-600 text-lg font-medium">No connections yet</p>
+        <p class="text-gray-500 text-sm mt-2">Accept requests to start building your network</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".tab-btn");
+      const tabs = document.querySelectorAll(".tab-content");
+
+      function showTab(tab) {
+        tabs.forEach(t => {
+          t.classList.add("hidden");
+          t.classList.remove("animate-slide-in");
+        });
+        
+        buttons.forEach(b => {
+          b.classList.remove("active");
+          b.classList.add("text-gray-600", "hover:text-gray-800");
+        });
+
+        const activeTab = document.getElementById(tab);
+        activeTab.classList.remove("hidden");
+        // Trigger reflow for animation
+        void activeTab.offsetWidth;
+        activeTab.classList.add("animate-slide-in");
+        
+        const activeBtn = document.getElementById("btn-" + tab);
+        activeBtn.classList.add("active");
+        activeBtn.classList.remove("text-gray-600", "hover:text-gray-800");
+
+        if (tab === "received" && window.loadReceivedRequests) loadReceivedRequests();
+        if (tab === "sent" && window.loadSentRequests) loadSentRequests();
+        if (tab === "connections" && window.loadConnections) loadConnections();
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          showTab(btn.dataset.tab);
+        });
+      });
+
+      showTab("received");
+    });
+  </script>
+
+  <!-- Firebase -->
+
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/requests.js"></script>
+</body>
+</html>
