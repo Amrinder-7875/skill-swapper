@@ -1,0 +1,16 @@
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #111827;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
